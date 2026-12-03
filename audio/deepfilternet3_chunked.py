@@ -49,7 +49,6 @@ if "torchaudio.backend" not in sys.modules:
     sys.modules["torchaudio.backend.common"] = _m_c
 
 import torch
-from df.enhance import enhance, init_df  # type: ignore[import-not-found]
 
 TARGET_SR = 48000
 
