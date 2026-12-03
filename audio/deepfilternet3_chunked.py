@@ -175,6 +175,8 @@ def enhance_channel_chunked(
     ch_label: str = "",
 ) -> np.ndarray:
     """Run DeepFilterNet3 in raised-cosine overlapping chunks with exact length output."""
+    from df.enhance import enhance  # type: ignore[import-not-found]
+
     total_samples = len(sig)
     step_n = max(1, chunk_n - ov_n)
     out = np.zeros(total_samples, dtype=np.float64)
@@ -284,6 +286,8 @@ def main() -> None:
 
     audio, _ = load_audio_48k(in_path, preserve_stereo=args.preserve_stereo)
     total_samples, n_ch = audio.shape
+
+    from df.enhance import init_df  # type: ignore[import-not-found]
 
     model, df_state, _ = init_df(post_filter=args.post_filter)
     chunk_n = max(1, int(round(args.chunk_s * TARGET_SR)))
