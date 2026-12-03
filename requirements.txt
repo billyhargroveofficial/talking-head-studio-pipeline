@@ -1,0 +1,50 @@
+# =============================================================================
+# talking-head-studio-pipeline — Python Dependencies
+# =============================================================================
+# System binaries required (install via Homebrew / apt / winget):
+#   - ffmpeg >= 6.1 (with libx265 or hevc_videotoolbox, lut3d, atadenoise, hqdn3d)
+#   - ffprobe
+#
+# -----------------------------------------------------------------------------
+# Core Pipeline (Stage 0 Sync/VAD Edit, Stage 3 Surgical DSP Master,
+# Stage 4 Before/After Breakdown Showreels)
+# -----------------------------------------------------------------------------
+numpy>=1.26,<3.0
+scipy>=1.11
+soundfile>=0.12
+pyloudnorm>=0.1.1
+pedalboard>=0.9
+onnxruntime>=1.17
+Pillow>=10.0
+
+# -----------------------------------------------------------------------------
+# Optional: Stage 1 — NVIDIA NemotronLabs RE-USE (48 kHz CUDA + Triton Mamba)
+# Install PyTorch CUDA wheel matching your driver first:
+#   https://pytorch.org/get-started/locally/
+# On Windows, set MAMBA_SKIP_CUDA_BUILD=TRUE when installing mamba-ssm and use
+# the fused @triton.jit selective scan kernel included in audio/.
+# -----------------------------------------------------------------------------
+# torch>=2.3
+# torchaudio>=2.3
+# triton>=2.3 ; sys_platform == "linux"
+# triton-windows>=3.0 ; sys_platform == "win32"
+# mamba-ssm>=2.0
+# causal-conv1d>=1.4
+# huggingface_hub>=0.23
+# einops>=0.7
+
+# -----------------------------------------------------------------------------
+# Optional: Stage 2 — DeepFilterNet3 (48 kHz CPU/GPU Neural Denoiser)
+# Recommended to install in a dedicated virtualenv to avoid torch pin conflicts.
+# -----------------------------------------------------------------------------
+# deepfilternet>=0.5.6
+# torch>=2.1
+# torchaudio>=2.1
+
+# -----------------------------------------------------------------------------
+# Optional: ASR / Word-Timestamp Transcription (Stage 0 Phrase-Safe Cuts)
+# Pick one backend matching your platform:
+# -----------------------------------------------------------------------------
+# mlx-whisper>=0.4 ; sys_platform == "darwin" and platform_machine == "arm64"
+# faster-whisper>=1.0
+# openai-whisper>=20231117

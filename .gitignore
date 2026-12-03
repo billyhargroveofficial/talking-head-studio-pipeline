@@ -1,0 +1,60 @@
+# Video & audio media artifacts (never commit raw captures or masters)
+*.mp4
+*.mov
+*.mkv
+*.m4v
+*.avi
+*.webm
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.aac
+*.opus
+*.pcm
+
+# Secrets & environment files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# Python environments & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Working directories, chunks, logs & renders
+work/
+output/
+out/
+tmp/
+temp/
+renders/
+chunks/
+transcripts/
+checkpoints/
+models/
+*.log
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+._*
+.vscode/
+.idea/
+
+# Tracked production LUTs and reference vocal target profiles
+!luts/
+!luts/*.cube
+!assets/
+!assets/*.npz
+!assets/**/*.npz
